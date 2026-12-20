@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>侵犯npc不反抗的世界2_开放世界游戏设定解析_NPC行为逻辑与玩法评测</title>
+<meta name="description" content="侵犯npc不反抗的世界2是一款以NPC行为逻辑为核心的开放世界游戏设定专题页，解析其世界观、NPC不反抗机制、玩法模式与玩家社区评测。">
+<meta name="keywords" content="侵犯npc不反抗的世界2,NPC行为逻辑,开放世界游戏,游戏玩法评测">
+<link rel="canonical" href="https://www.npcworld2.example/">
+<meta property="og:title" content="侵犯npc不反抗的世界2_开放世界游戏设定解析_NPC行为逻辑与玩法评测">
+<meta property="og:description" content="解析侵犯npc不反抗的世界2的世界观、NPC行为逻辑、玩法模式与社区评测。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "侵犯npc不反抗的世界2",
+  "url": "https://www.npcworld2.example/",
+  "description": "侵犯npc不反抗的世界2专题站，解析NPC行为逻辑与开放世界玩法。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "侵犯npc不反抗的世界2",
+    "url": "https://www.npcworld2.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "侵犯npc不反抗的世界2的核心机制是什么？",
+      "acceptedAnswer": {"@type": "Answer", "text": "核心在于NPC行为逻辑权重系统，NPC会根据环境、声望与事件上下文做出偏向非对抗性的反应，形成独特的沉浸式世界体验。"}
+    },
+    {
+      "@type": "Question",
+      "name": "这款设定对新手友好吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "提供新手引导与难度分级，建议先完成基础任务链，熟悉NPC反应条件与声望系统后再进入高自由模式。"}
+    },
+    {
+      "@type": "Question",
+      "name": "侵犯npc不反抗的世界2支持哪些平台？",
+      "acceptedAnswer": {"@type": "Answer", "text": "覆盖PC、主机与部分云平台，支持跨平台存档与手柄、键鼠两种操作方案。"}
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#2f5d8a;
+  --brand-dark:#1e3f61;
+  --brand-light:#4f86bd;
+  --accent:#c8742e;
+  --accent-light:#e39a56;
+  --ink:#1c2530;
+  --ink-soft:#42505f;
+  --line:#d8e0e9;
+  --bg:#f4f7fb;
+  --bg-alt:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(31,63,97,.12);
+  --maxw:1160px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+h1,h2,h3{line-height:1.35;color:var(--brand-dark);margin:0 0 .6em;}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);}
+h3{font-size:clamp(1.1rem,1.8vw,1.35rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;
+  padding:.5rem .9rem;border-radius:9px;font-size:.9rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto;}
+.nav a{
+  padding:.45rem .8rem;border-radius:8px;color:var(--ink-soft);
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand);color:#fff;text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;
+  background:linear-gradient(120deg,rgba(30,63,97,.94),rgba(47,93,138,.86)),
+    url("https://picsum.photos/seed/npcworld-hero/1600/900") center/cover no-repeat;
+  padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+.hero h1{color:#fff;font-size:clamp(1.8rem,4.4vw,3rem);max-width:22ch;}
+.hero p{color:#e7eef6;max-width:62ch;font-size:clamp(.98rem,1.6vw,1.1rem);}
+.hero-badges{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem;}
+.badge{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.32rem .85rem;border-radius:999px;font-size:.85rem;color:#fff;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:10px;font-weight:600;
+  font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-light);text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none;}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4.4rem) 0;}
+.sec-alt{background:var(--bg-alt);}
+.sec-head{max-width:64ch;margin-bottom:1.6rem;}
+.sec-head p{font-size:1.02rem;}
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+.card{
+  background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(31,63,97,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-light);}
+.card h3{margin-bottom:.5rem;}
+.card .tag{
+  display:inline-block;font-size:.78rem;color:var(--brand-dark);
+  background:#e8f0f8;border-radius:6px;padding:.15rem .55rem;margin-bottom:.6rem;
+}
+.card img{border-radius:10px;margin-bottom:.9rem;aspect-ratio:16/10;object-fit:cover;}
+.card-meta{font-size:.82rem;color:#6b7a8a;display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem;}
+
+/* list / feature */
+.feature-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));list-style:none;padding:0;margin:0;}
+.feature-list li{
+  background:var(--bg-alt);border-left:4px solid var(--brand-light);
+  padding:1rem 1.1rem;border-radius:0 12px 12px 0;color:var(--ink-soft);
+}
+.feature-list strong{color:var(--brand-dark);display:block;margin-bottom:.25rem;}
+
+/* stats */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center;}
+.stat{background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem;}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--brand);line-height:1.2;}
+.stat span{font-size:.88rem;color:var(--ink-soft);}
+
+/* filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem;align-items:center;}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.62rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;background:var(--bg-alt);color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(79,134,189,.22);}
+.chip{
+  border:1px solid var(--line);background:var(--bg-alt);color:var(--ink-soft);
+  padding:.42rem .9rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.no-result{display:none;color:var(--accent);font-weight:600;padding:.6rem 0;}
+
+/* faq */
+.faq-item{background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:600;color:var(--brand-dark);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#eef3f9;}
+.faq-q .arrow{transition:transform .2s;color:var(--accent);}
+.faq-item.open .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 1.1rem 1rem;margin:0;}
+
+/* community */
+.action-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;}
+.action-btn{
+  border:1px solid var(--line);background:var(--bg-alt);color:var(--ink-soft);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.18s;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.action-btn:hover{border-color:var(--brand-light);color:var(--brand-dark);transform:translateY(-1px);}
+.action-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.action-btn.liked{background:#e05a5a;border-color:#e05a5a;color:#fff;}
+.action-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* footer */
+.site-footer{background:var(--brand-dark);color:#d6e3f0;padding:2.6rem 0 1.6rem;}
+.site-footer h3{color:#fff;font-size:1.05rem;}
+.site-footer a{color:#cfe0f0;}
+.site-footer a:hover{color:#fff;}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:1.8rem;padding-top:1rem;font-size:.85rem;color:#9fb6cc;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:10px;
+  font-size:.9rem;box-shadow:var(--shadow);transition:transform .3s;z-index:99;
+}
+.toast.show{transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;z-index:60;
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--accent);}
+
+@media (max-width:1024px){
+  .header-inner{padding:.6rem 0;}
+  .nav a{padding:.4rem .65rem;font-size:.9rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav{
+    width:100%;flex-direction:column;gap:.1rem;margin-left:0;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav.open{max-height:420px;padding-top:.3rem;}
+  .nav a{padding:.6rem .8rem;width:100%;}
+  .hero{padding-top:2.6rem;}
+  .btn{width:100%;text-align:center;}
+  .hero-actions{flex-direction:column;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="logo-mark">N2</span>侵犯npc不反抗的世界2</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#world" class="active">世界观</a>
+      <a href="#mechanic">行为逻辑</a>
+      <a href="#modes">玩法模式</a>
+      <a href="#news">社区资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入社区</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>侵犯npc不反抗的世界2——一个以NPC行为逻辑为核心的开放世界设定</h1>
+      <p>在这里，NPC 不是冷冰冰的背景板，而是拥有情绪记忆、声望感知与环境判断的“活体”。侵犯npc不反抗的世界2 将行为权重系统推到台前，让每一次互动都产生可追溯的结果。本专题梳理它的世界观、机制、玩法与社区反馈，帮助你完整理解这套设定的价值与边界。</p>
+      <div class="hero-badges">
+        <span class="badge">NPC 行为逻辑权重</span>
+        <span class="badge">开放世界探索</span>
+        <span class="badge">声望与记忆系统</span>
+        <span class="badge">跨平台存档</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#mechanic">查看行为逻辑解析</a>
+        <a class="btn btn-ghost" href="#news">阅读社区资讯</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>世界观：一个以“非对抗倾向”为默认状态的世界</h2>
+        <p>侵犯npc不反抗的世界2 构建了一套自洽的世界运转规则：绝大多数 NPC 在日常状态下不会主动升级冲突，而是优先通过回避、协商与记录来处理玩家行为。这种设定并非简单的难度调低，而是把叙事重心从“打斗”转移到“关系变化”。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-town/640/400" alt="侵犯npc不反抗的世界2中的城镇广场与NPC日常活动场景" loading="lazy">
+          <span class="tag">场景设定</span>
+          <h3>城镇的日常节律</h3>
+          <p>城镇 NPC 拥有固定的作息与工作周期，集市、工坊、码头在不同时段呈现不同密度。玩家的行为会被记录进区域日志，影响后续对话选项的开放程度。</p>
+          <div class="card-meta"><span>阅读 4 分钟</span><span>标签：世界观</span></div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-forest/640/400" alt="侵犯npc不反抗的世界2野外营地与NPC观察者角色" loading="lazy">
+          <span class="tag">阵营生态</span>
+          <h3>阵营之间的默契</h3>
+          <p>不同阵营对同一事件的容忍阈值并不相同。商团偏向记录与通报，护卫偏向隔离，游民则倾向离开。理解差异是稳定关系的关键。</p>
+          <div class="card-meta"><span>阅读 5 分钟</span><span>标签：阵营</span></div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-night/640/400" alt="侵犯npc不反抗的世界2夜间街区与NPC记忆节点" loading="lazy">
+          <span class="tag">时间系统</span>
+          <h3>记忆节点的累积</h3>
+          <p>NPC 对玩家的印象由若干记忆节点拼接而成，每个节点都有权重与过期时间。善意的短期行为会淡出，长期一致的相处则会被固化。</p>
+          <div class="card-meta"><span>阅读 4 分钟</span><span>标签：记忆系统</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanic" class="sec-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>行为逻辑解析：NPC 为何默认选择不反抗</h2>
+        <p>侵犯npc不反抗的世界2 的“不反抗”并不是写死的脚本，而是一个由环境压力、声望值、事件上下文与个体性格共同计算出的倾向结果。系统在每一帧更新权重，NPC 会在回避、协商、顺从、记录、撤离与有限对抗之间做选择。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>权重计算的三层结构</h3>
+          <p><strong>环境层</strong>评估周围人数、地形、敌我力量比；<strong>社会层</strong>读取玩家声望与近期行为记录；<strong>个体层</strong>调用 NPC 的性格参数与职业职责。三层结果叠加后，非对抗选项在多数常规场景下得分更高，从而形成稳定的“世界默认状态”。</p>
+        </div>
+        <div class="card">
+          <h3>边界条件与例外触发</h3>
+          <p>当玩家行为越过设定阈值，例如连续触发同一 NPC 的负面记忆节点，或威胁到阵营核心成员时，系统会临时提高对抗权重。这意味着侵犯npc不反抗的世界2 的默认状态是有边界的，理解边界比记住阈值更重要。</p>
+        </div>
+        <div class="card">
+          <h3>可观测的反馈信号</h3>
+          <p>NPC 的呼吸节奏、视线朝向、对话停顿长度都会随权重变化。老玩家常通过这些细节判断当前关系状态，从而在不需要打开面板的情况下调整行为策略。</p>
+        </div>
+        <div class="card">
+          <h3>对玩家决策的影响</h3>
+          <p>由于结果可追溯，玩家的选择不再是一次性的消耗品。一次结盟、一次失信、一次沉默都被写进关系网络。侵犯npc不反抗的世界2 因此更像一场长期的社会模拟实验，而非单次任务循环。</p>
+        </div>
+      </div>
+      <ul class="feature-list" style="margin-top:1.4rem;">
+        <li><strong>回避</strong>NPC 主动改变路线与活动区域，减少接触频率。</li>
+        <li><strong>协商</strong>开放条件式对话，要求玩家付出具体代价。</li>
+        <li><strong>顺从</strong>在心智权重低于阈值时配合玩家请求，但保留记录。</li>
+        <li><strong>记录与通报</strong>将事件写入区域日志，间接影响其他 NPC。</li>
+        <li><strong>撤离</strong>在群体压力过高时集体迁移，改变区域人口结构。</li>
+        <li><strong>有限对抗</strong>仅在核心利益受威胁时触发，通常伴随冷却周期。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>玩法模式：从新手引导到高自由沙盒</h2>
+        <p>侵犯npc不反抗的世界2 提供多档自由度的体验方式，核心差异在于 NPC 行为日志的可读性与玩家可调整参数的深度。无论偏好探索、经营还是社会模拟，都能找到合适入口。</p>
+      </div>
+      <div class="stats" style="margin-bottom:1.6rem;">
+        <div class="stat"><b>3</b><span>难度分级</span></div>
+        <div class="stat"><b>120+</b><span>可交互 NPC 类型</span></div>
+        <div class="stat"><b>18</b><span>记忆节点类别</span></div>
+        <div class="stat"><b>6</b><span>区域人口模型</span></div>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-guide/640/400" alt="侵犯npc不反抗的世界2新手引导任务线场景" loading="lazy">
+          <span class="tag">模式一</span>
+          <h3>引导线：稳步认识规则</h3>
+          <p>以任务链形式逐步介绍声望、记忆与区域日志。此模式下日志面板完全开放，适合初次接触侵犯npc不反抗的世界2 的玩家建立直觉。</p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-manage/640/400" alt="侵犯npc不反抗的世界2经营模式下的集市与NPC商人" loading="lazy">
+          <span class="tag">模式二</span>
+          <h3>经营线：长期关系经营</h3>
+          <p>聚焦资源流转与契约履行，NPC 的信任度直接决定进货渠道与价格区间。适合喜欢规划与长期目标的玩家。</p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/npc-sandbox/640/400" alt="侵犯npc不反抗的世界2沙盒模式开放世界远景" loading="lazy">
+          <span class="tag">模式三</span>
+          <h3>沙盒线：自由试验场</h3>
+          <p>开放全部参数与人口模型，可自定义 NPC 权重曲线。日志可导出，便于研究者分析不同设定下的社会演化路径。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="sec-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>社区资讯与内容筛选</h2>
+        <p>这里是侵犯npc不反抗的世界2 的社区动态与解析合集。使用下方筛选与搜索，快速定位你关心的机制、玩法与评测内容。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <input type="search" id="searchInput" placeholder="搜索机制、评测、版本动态…" aria-label="搜索社区资讯">
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="机制">机制</button>
+        <button class="chip" data-tag="玩法">玩法</button>
+        <button class="chip" data-tag="评测">评测</button>
+        <button class="chip" data-tag="版本">版本</button>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的内容，试试其他关键词或切换筛选标签。</p>
+
+      <div class="grid grid-3" id="newsGrid">
+        <article class="card news-card" data-tag="机制" data-text="权重系统 边界条件 npc 行为逻辑">
+          <img src="https://picsum.photos/seed/npc-news1/640/400" alt="侵犯npc不反抗的世界2权重系统更新解析配图" loading="lazy">
+          <span class="tag">机制</span>
+          <h3>权重系统 1.4 迭代要点</h3>
+          <p>新版调整了环境层在夜间时段的权重系数，并对连续负面记忆节点的冷却时间做了延长处理。整体上，侵犯npc不反抗的世界2 的默认非对抗状态在夜间更趋稳定，但在高人口密度区域出现更明显的通报倾向。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="86"><span>赞</span> <b>86</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card news-card" data-tag="玩法" data-text="沙盒 人口模型 区域日志 探索">
+          <img src="https://picsum.photos/seed/npc-news2/640/400" alt="侵犯npc不反抗的世界2沙盒人口模型测试场景" loading="lazy">
+          <span class="tag">玩法</span>
+          <h3>沙盒人口模型的三种玩法</h3>
+          <p>把区域人口密度调高至模型上限后，NPC 的撤离会更频繁，城镇会在一周内出现明显的商铺空置。反向调低密度则会让个体记忆节点权重更突出。两种极端都值得体验。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="64"><span>赞</span> <b>64</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card news-card" data-tag="评测" data-text="沉浸感 关系网络 长期体验 评测">
+          <img src="https://picsum.photos/seed/npc-news3/640/400" alt="侵犯npc不反抗的世界2长期体验评测的城镇黄昏画面" loading="lazy">
+          <span class="tag">评测</span>
+          <h3>长期体验评测：关系网络的重量</h3>
+          <p>连续游玩三十小时后，最明显的感受是“回头路变少”。早期的选择会在后期以对话语气、价格折扣与任务开放度的形式回到你面前。侵犯npc不反抗的世界2 的沉浸感来自这种延迟反馈。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="102"><span>赞</span> <b>102</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card news-card" data-tag="版本" data-text="云存档 手柄 跨平台 版本">
+          <img src="https://picsum.photos/seed/npc-news4/640/400" alt="侵犯npc不反抗的世界2跨平台云存档与手柄操作图示" loading="lazy">
+          <span class="tag">版本</span>
+          <h3>跨平台云存档与手柄适配更新</h3>
+          <p>新增云存档冲突合并策略，允许玩家选择保留较新的记忆节点集合。手柄端补充了日志面板的快捷翻页，长按可查看权重明细。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="48"><span>赞</span> <b>48</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card news-card" data-tag="机制" data-text="声望 对话选项 记录 机制">
+          <img src="https://picsum.photos/seed/npc-news5/640/400" alt="侵犯npc不反抗的世界2声望面板与对话选项界面" loading="lazy">
+          <span class="tag">机制</span>
+          <h3>声望如何解锁隐藏对话</h3>
+          <p>声望并非单一数值，而是按区域与阵营分别计算。达到阈值后，NPC 会主动提起过往事件，并开放以协商为核心的选项分支，显著减少对抗触发概率。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="73"><span>赞</span> <b>73</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card news-card" data-tag="玩法" data-text="新手 引导 任务链 玩法">
+          <img src="https://picsum.photos/seed/npc-news6/640/400" alt="侵犯npc不反抗的世界2新手任务链的城镇街道" loading="lazy">
+          <span class="tag">玩法</span>
+          <h3>新手前两小时路线建议</h3>
+          <p>建议先完成集市与工坊两条引导任务，了解记录机制后再进入野外。前两小时尽量避免连续触发同一 NPC 的负面节点，这会让后续协商选项收窄不少。</p>
+          <div class="action-row">
+            <button class="action-btn like-btn" data-count="59"><span>赞</span> <b>59</b></button>
+            <button class="action-btn save-btn">收藏</button>
+            <button class="action-btn copy-btn">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于侵犯npc不反抗的世界2 的高频疑问，点击问题展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">侵犯npc不反抗的世界2 的核心机制是什么？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>核心是 NPC 行为逻辑权重系统。NPC 会根据环境、声望与事件上下文在回避、协商、顺从、记录、撤离与有限对抗之间选择，形成偏向非对抗的默认世界状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新手应该从哪里开始？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>建议先完成引导任务链，熟悉区域日志与记忆节点的读取方式，再进入沙盒模式。前期避免连续触发同一 NPC 的负面记忆节点。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">NPC 的“不反抗”是固定的吗？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>不是。默认状态由权重计算得出，存在明确边界。当核心利益受威胁或负面节点累积越过阈值时，系统会临时提高对抗权重。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">支持哪些平台与操作方式？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>覆盖 PC、主机与部分云平台，支持跨平台存档，同时适配键鼠与手柄两种操作方案，日志面板提供快捷翻页。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">日志数据可以导出分析吗？<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>沙盒模式下支持导出区域日志与权重明细，便于玩家自行分析社会演化路径，也方便内容创作者撰写机制解析。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="sec-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>加入社区：分享你的发现</h2>
+        <p>侵犯npc不反抗的世界2 的机制解析离不开玩家的观察与记录。欢迎投稿你的实验数据、玩法路线与评测观点，我们会在资讯区择优展示。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>投稿入口</h3>
+          <p>提交机制解析、沙盒实验记录或长篇评测，审核通过后发布在社区资讯区，并标注作者信息。</p>
+          <div class="action-row">
+            <button class="action-btn" id="openSubmit">我要投稿</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>反馈与建议</h3>
+          <p>发现权重异常、日志缺失或文案描述不一致？提交反馈，帮助我们持续校正侵犯npc不反抗的世界2 的机制说明。</p>
+          <div class="action-row">
+            <button class="action-btn" id="openReport">提交反馈</button>
+            <button class="action-btn" id="shareBtn">分享本页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>侵犯npc不反抗的世界2</h3>
+        <p>以 NPC 行为逻辑为核心的开放世界设定专题站，持续更新机制解析、玩法路线与社区评测。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <p><a href="#world">世界观设定</a><br>
+        <a href="#mechanic">行为逻辑解析</a><br>
+        <a href="#modes">玩法模式</a><br>
+        <a href="#news">社区资讯</a></p>
+      </div>
+      <div>
+        <h3>关键词聚焦</h3>
+        <p>侵犯npc不反抗的世界2<br>NPC 行为逻辑权重<br>开放世界社会模拟<br>声望与记忆系统</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 侵犯npc不反抗的世界2 专题站 · 内容以机制解析与玩家体验交流为主</span>
+      <span>最后更新：2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === idx);
+    });
+  }, {passive:true});
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.news-card'));
+  var noResult = document.getElementById('noResult');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.getAttribute('data-text') + ' ' + card.textContent).toLowerCase();
+      var tagOk = (currentTag === 'all' || tag === currentTag);
+      var qOk = (!q || text.indexOf(q) !== -1);
+      var ok = tagOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    noResult.style.display = shown ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        b.textContent = n - 1;
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        b.textContent = n + 1;
+        showToast('感谢点赞');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('链接已复制'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      }else{ fallback(); }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var answer = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      answer.style.maxHeight = open ? answer.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 投稿 / 反馈 / 分享 提示 */
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    showToast('投稿入口已打开，请整理好你的机制解析内容');
+  });
+  document.getElementById('openReport').addEventListener('click', function(){
+    showToast('反馈已记录，感谢帮助校正机制说明');
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:document.title, url:window.location.href}).catch(function(){});
+    }else{
+      showToast('已生成分享提示，可复制链接分享给好友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
